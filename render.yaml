@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: homework-helper-ai
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    plan: free
