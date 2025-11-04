@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homework Helper AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            width: 300px;
+        }
+        #response {
+            margin-top: 20px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            display: inline-block;
+            text-align: left;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Homework Helper AI</h1>
+    <p>Type your question below and get help from AI:</p>
+    <form id="questionForm">
+        <input type="text" id="question" placeholder="Enter your question..." required>
+        <br>
+        <button type="submit">Ask AI</button>
+    </form>
+    <div id="response"></div>
+
+    <script>
+        const form = document.getElementById('questionForm');
+        const responseDiv = document.getElementById('response');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const question = document.getElementById('question').value;
+            
+            // Send request to Flask backend
+            const res = await fetch('/ask', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({question})
+            });
+            const data = await res.json();
+            responseDiv.innerHTML = `<strong>AI Answer:</strong><br>${data.answer}`;
+        });
+    </script>
+</body>
+</html>
